@@ -373,18 +373,79 @@ We designed and implemented a bubbletea-based TUI visual debugger using submodel
 
 ---
 
+## Step 10: Interactive Testing — Loop Breakpoints and Restart
+
+We wrote integration tests to exercise the TUI debugger programmatically: setting a breakpoint inside a `for` loop, continuing, stepping over, and restarting execution.
+
+### What I did
+- Created `loop.js` with a `sumRange` function containing a `for` loop.
+- Wrote `debug_test.go` with two tests:
+  - `TestDebuggerLoopBreakpoint`: step into, set breakpoint on loop body, continue until hit, step over 3 times, clear breakpoint, continue to finish.
+  - `TestDebuggerRestart`: run to finish, then send `restartMsg` to recompile and rerun.
+- Fixed the **breakpoint sync bug**: `handleToggleBreakpoint` was only toggling the `source.Model` breakpoints, but the `debuggerHook` has its own `breakpoints` map. The hook never saw the breakpoint, so execution ran past it.
+  - **Fix:** `handleToggleBreakpoint` now also calls `m.hook.SetBreakpoint/ClearBreakpoint`.
+- Fixed `handleContinue` to use the `msgCh` channel bridge correctly.
+- Implemented `restartMsg` handling: creates a new `goja.Runtime`, recompiles the program, resets submodels, and starts fresh.
+
+### What worked
+- Both tests pass:
+  ```
+  === RUN   TestDebuggerLoopBreakpoint
+  --- PASS: TestDebuggerLoopBreakpoint (0.06s)
+  === RUN   TestDebuggerRestart
+  --- PASS: TestDebuggerRestart (0.04s)
+  ```
+- The channel-based hook-to-bubbletea bridge works reliably.
+- Restart correctly reinitializes the runtime and preserves source/breakpoints.
+
+### What didn't work
+- **Test initially failed with "never hit breakpoint"**: the breakpoint was set on `source.Model` but not on `debuggerHook`.
+  - **Root cause:** Two separate breakpoint maps.
+  - **Fix:** Synchronize both maps in `handleToggleBreakpoint`.
+- **Test initially failed with "program finished before hitting breakpoint"**: after `handleContinue`, the VM resumed but the breakpoint map in the hook was empty.
+- **Step-over stays on same line inside loops**: because `stepOver` only checks `CallDepth`, not line number. Inside a loop, every instruction has the same call depth, so it pauses on every instruction. This is documented behavior for a simple debugger.
+- **Restart test initially failed**: `restartMsg` was not handled; added handler in `model.go`.
+
+### What I learned
+- When using submodels, shared mutable state (like breakpoints) must be explicitly synchronized or shared by reference.
+- Bubble tea's value-semantics model means you must be careful that pointer fields in copied structs still point to shared state.
+- `goja.Runtime` is not reusable; `restart` requires creating a fresh runtime and recompiling.
+
+### What was tricky to build
+- Debugging why the breakpoint wasn't hit required adding log output to `OnInstruction` to trace every instruction's file/line/mode. This revealed that `mode=0` (run) and the breakpoint map was empty.
+- The `sendPause` `select` with `default:` silently drops messages if the channel is full. This could mask bugs. In production, we'd want blocking sends or a larger buffer.
+
+### What warrants a second pair of eyes
+- `handleToggleBreakpoint` toggles on the current source line. If the user wants to set a breakpoint on a different line, they need to navigate first (not yet implemented).
+- `restartMsg` recompiles from `strings.Join(m.src.Lines(), "\n")`. If the original source had Windows line endings, this might change behavior.
+
+### What should be done in the future
+- Add keyboard navigation (arrow keys) to move the current line in the source viewer before toggling breakpoints.
+- Add line-number-based step-over (pause only when line changes).
+- Increase `msgCh` buffer or use blocking sends to prevent dropped pause messages.
+
+### Code review instructions
+- Run `cd scripts/03-tui-debugger && go test -v` to verify both tests.
+- Check `handleToggleBreakpoint` in `model.go` for breakpoint sync logic.
+- Check `restartMsg` handler for runtime reinitialization.
+
+**Commit:** `45c52db` — "tui-debugger: fix breakpoint sync between source model and hook, add integration tests for loop breakpoint and restart"
+
+---
+
 ## Step 8: Final Status
 
-All 5 original tasks are complete:
+All original tasks complete:
 1. ✅ Clone goja as submodule and checkout PR #697
 2. ✅ Fetch and analyze PR diff / files
 3. ✅ Write tracer demo exercising RuntimeHook
 4. ✅ Write detailed intern guide with architecture, pseudocode, diagrams
 5. ✅ Validate with docmgr doctor and upload to reMarkable
 
-Additional tasks completed:
+TUI debugger tasks complete:
 6. ✅ Design bubbletea TUI visual debugger architecture with submodel decomposition
 7. ✅ Write design document with ASCII screenshots showing submodel composition
 8. ✅ Implement submodels: source viewer, stack viewer, scope inspector, console, status bar
 9. ✅ Implement root model composing all submodels with bubbletea
 10. ✅ Implement debugger hook with pause/resume and command dispatch
+11. ✅ Integration tests: loop breakpoint + step-over + restart
