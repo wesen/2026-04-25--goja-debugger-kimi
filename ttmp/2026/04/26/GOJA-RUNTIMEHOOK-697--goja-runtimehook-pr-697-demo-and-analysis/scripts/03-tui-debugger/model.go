@@ -28,6 +28,7 @@ type debuggerModel struct {
 	msgCh   chan tea.Msg
 	width   int
 	height  int
+	done    bool
 }
 
 func newDebuggerModel(scriptPath string) (debuggerModel, error) {
@@ -73,6 +74,9 @@ func (m debuggerModel) Init() tea.Cmd {
 // readMsgCh returns a command that blocks reading from the message channel.
 func (m debuggerModel) readMsgCh() tea.Cmd {
 	return func() tea.Msg {
+		if m.done {
+			return nil
+		}
 		return <-m.msgCh
 	}
 }
@@ -158,6 +162,7 @@ func (m debuggerModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 	case finishedMsg:
 		m.stat.SetState(status.StateDone)
+		m.done = true
 		if msg.err != nil {
 			m.con.Append("ERR", fmt.Sprintf("Error: %v", msg.err))
 		} else {
@@ -312,7 +317,14 @@ func (m debuggerModel) handleStepOver() (tea.Model, tea.Cmd) {
 }
 
 func (m debuggerModel) handleToggleBreakpoint() (tea.Model, tea.Cmd) {
-	// Toggle breakpoint on current line
-	// We need to track current line in the model
+	line := m.src.CurrentLine()
+	if line > 0 {
+		m.src.ToggleBreakpoint(line)
+		if m.src.HasBreakpoint(line) {
+			m.con.Append("DBG", fmt.Sprintf("Breakpoint set at line %d", line))
+		} else {
+			m.con.Append("DBG", fmt.Sprintf("Breakpoint cleared at line %d", line))
+		}
+	}
 	return m, nil
 }

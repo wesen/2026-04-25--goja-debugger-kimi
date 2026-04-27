@@ -36,6 +36,11 @@ func (m *Model) SetSource(name, source string) {
 	m.currentLine = 0
 }
 
+// CurrentLine returns the currently highlighted line.
+func (m *Model) CurrentLine() int {
+	return m.currentLine
+}
+
 // SetCurrentLine sets the execution line (1-based, 0 = none).
 func (m *Model) SetCurrentLine(line int) {
 	m.currentLine = line

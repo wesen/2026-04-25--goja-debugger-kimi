@@ -25,6 +25,7 @@ type debuggerHook struct {
 func newDebuggerHook(msgCh chan tea.Msg) *debuggerHook {
 	return &debuggerHook{
 		msgCh:       msgCh,
+		mode:        modeStepInto,
 		breakpoints: make(map[string]map[int]bool),
 	}
 }
