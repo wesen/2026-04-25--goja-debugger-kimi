@@ -11,10 +11,10 @@
 - [x] Validate with docmgr doctor and upload to reMarkable
 - [x] Design bubbletea TUI visual debugger architecture with submodel decomposition
 - [x] Write design document with ASCII screenshots showing submodel composition
-- [ ] Implement submodel: source viewer with line numbers and breakpoints
-- [ ] Implement submodel: scope / variable inspector
-- [ ] Implement submodel: call stack viewer
-- [ ] Implement submodel: output / console panel
-- [ ] Implement root model composing all submodels with bubbletea
-- [ ] Implement debugger hook with pause/resume and command dispatch
+- [x] Implement submodel: source viewer with line numbers and breakpoints
+- [x] Implement submodel: scope / variable inspector
+- [x] Implement submodel: call stack viewer
+- [x] Implement submodel: output / console panel
+- [x] Implement root model composing all submodels with bubbletea
+- [x] Implement debugger hook with pause/resume and command dispatch
 - [ ] Test TUI debugger end-to-end and commit

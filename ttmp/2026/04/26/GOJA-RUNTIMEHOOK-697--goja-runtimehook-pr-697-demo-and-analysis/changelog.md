@@ -58,3 +58,12 @@ Validated ticket with docmgr doctor and uploaded design doc + diary + demo sourc
 
 - /home/manuel/code/wesen/2026-04-25--goja-debugger-kimi/ttmp/2026/04/26/GOJA-RUNTIMEHOOK-697--goja-runtimehook-pr-697-demo-and-analysis/design-doc/01-runtimehook-pr-697-deep-analysis-and-intern-guide.md — Primary design doc uploaded
 
+
+## 2026-04-26
+
+Implemented bubbletea TUI debugger with submodel decomposition (source, stack, scope, console, status)
+
+### Related Files
+
+- /home/manuel/code/wesen/2026-04-25--goja-debugger-kimi/ttmp/2026/04/26/GOJA-RUNTIMEHOOK-697--goja-runtimehook-pr-697-demo-and-analysis/scripts/03-tui-debugger — Bubbletea TUI debugger
+

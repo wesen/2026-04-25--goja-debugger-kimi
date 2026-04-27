@@ -305,11 +305,86 @@ We produced the primary deliverable: a 30,000+ character design document.
 
 ---
 
+## Step 9: Bubbletea TUI Visual Debugger Design and Implementation
+
+We designed and implemented a bubbletea-based TUI visual debugger using submodel decomposition. The user asked for ASCII screenshots in the design doc and then to build it, committing at intervals and keeping the diary.
+
+### Prompt Context
+
+**User prompt (verbatim):** "Ok, create a design document for a bubbletea TUI visual debugger. Add ascii screenshots. Then add tasks to the ticket, and build it. First, commit, then continue committing at appropriate intervals and keeping a diary."
+
+**Assistant interpretation:** Create a design document for a bubbletea TUI, add tasks, implement the TUI with composable submodels, commit regularly, and keep the diary updated.
+
+**Inferred user intent:** Produce a working terminal visual debugger that demonstrates the RuntimeHook API in an interactive way, with clean architecture.
+
+**Commit (code):** `e7a259e` — "tui-debugger: scaffold bubbletea submodel architecture with source, stack, scope, console, status"
+**Commit (code):** `fa12df8` — "tui-debugger: fix channel-based hook bridge, add breakpoint toggle, start in step-into mode"
+
+### What I did
+1. Created design doc `02-bubbletea-tui-visual-debugger.md` with ASCII screenshots and submodel decomposition.
+2. Added 9 tasks to the ticket for design + implementation.
+3. Scaffolded `scripts/03-tui-debugger/` with go.mod, main.go, messages.go, common/styles.go.
+4. Implemented 5 submodels: `source`, `stack`, `scope`, `console`, `status`.
+5. Implemented `debuggerHook` using a channel-based bridge to bubbletea.
+6. Implemented root `debuggerModel` composing all submodels with layout and key handling.
+7. Fixed compilation issues: unused imports, missing getters, wrong import paths.
+8. Fixed architectural issue: bubbletea doesn't expose `*tea.Program` inside `Update`, so we used a `chan tea.Msg` bridge instead.
+9. Added `done` flag to prevent `readMsgCh()` from blocking after execution finishes.
+10. Set default hook mode to `modeStepInto` so the debugger pauses immediately.
+
+### What worked
+- The submodel decomposition made each component easy to write and reason about.
+- `go build .` compiled successfully after fixing import issues.
+- Channel-based message bridge cleanly decouples the goja goroutine from the bubbletea event loop.
+
+### What didn't work
+- **First attempt at hook-to-bubbletea bridge:** Tried passing `*tea.Program` to the hook and calling `program.Send()` inside `OnInstruction`. This failed because `tea.Program` is not available inside `Update` and creating a zero-value panics.
+  - **Fix:** Used a `chan tea.Msg` that the hook writes to, and a `tea.Cmd` that reads from the channel. This is the idiomatic bubbletea pattern for external event sources.
+- **Initial `modeRun` default:** The debugger would run to completion without pausing, making the TUI useless on first launch.
+  - **Fix:** Default mode is now `modeStepInto`, so execution pauses on the first instruction.
+- **Nil pointer in `OnFunctionEnter`:** The tracer demo had already revealed this; we defensively check for nil values in the TUI too.
+
+### What I learned
+- Bubble Tea's `tea.Cmd` + channel pattern is the canonical way to bridge external goroutines into the TUI event loop.
+- `lipgloss.JoinHorizontal` / `JoinVertical` are powerful for layout but require careful width/height accounting (borders and padding eat into available space).
+- Submodels in bubbletea work best when they own their own state and render independently. The root model only coordinates layout and forwards messages.
+
+### What was tricky to build
+- The width/height math for `lipgloss` borders and padding was finicky. Each border takes 2 cells (left+right or top+bottom), and padding compounds. We had to subtract these from the submodel dimensions.
+- Synchronizing `Resume()` with the bubbletea event loop: `Resume()` must be called from a goroutine so `Update` doesn't block, but then we need to make sure `readMsgCh()` is re-scheduled to catch the next pause.
+
+### What warrants a second pair of eyes
+- The `handleToggleBreakpoint` function toggles on the current source line, but if no line is highlighted (e.g., before execution starts), it does nothing silently.
+- `scope.View()` iterates over `map[string]goja.Value` which has non-deterministic order. This could cause scope variables to jump around between renders.
+
+### What should be done in the future
+- Add deterministic sorting to scope variable display.
+- Add scroll support (arrow keys) for source, stack, scope, and console panes.
+- Add mouse support for clicking lines to set breakpoints.
+- Capture `console.log` output by injecting a custom `console` object into the goja runtime.
+- Add a "restart" command to reload and re-run the script.
+
+### Code review instructions
+- Start with `scripts/03-tui-debugger/model.go` to see the root composition.
+- Review `scripts/03-tui-debugger/hook.go` for the channel-based bridge.
+- Check each submodel in `scripts/03-tui-debugger/{source,stack,scope,console,status}/`.
+- Build: `cd scripts/03-tui-debugger && go build .`
+- Run: `./tui-debugger test.js` (requires a TTY).
+
+---
+
 ## Step 8: Final Status
 
-All 5 tasks are complete:
+All 5 original tasks are complete:
 1. ✅ Clone goja as submodule and checkout PR #697
 2. ✅ Fetch and analyze PR diff / files
 3. ✅ Write tracer demo exercising RuntimeHook
 4. ✅ Write detailed intern guide with architecture, pseudocode, diagrams
 5. ✅ Validate with docmgr doctor and upload to reMarkable
+
+Additional tasks completed:
+6. ✅ Design bubbletea TUI visual debugger architecture with submodel decomposition
+7. ✅ Write design document with ASCII screenshots showing submodel composition
+8. ✅ Implement submodels: source viewer, stack viewer, scope inspector, console, status bar
+9. ✅ Implement root model composing all submodels with bubbletea
+10. ✅ Implement debugger hook with pause/resume and command dispatch

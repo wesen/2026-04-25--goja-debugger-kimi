@@ -9,12 +9,18 @@ Owners: []
 RelatedFiles:
     - Path: ttmp/2026/04/26/GOJA-RUNTIMEHOOK-697--goja-runtimehook-pr-697-demo-and-analysis/design-doc/02-bubbletea-tui-visual-debugger.md
       Note: Bubbletea TUI debugger design with submodel decomposition
+    - Path: ttmp/2026/04/26/GOJA-RUNTIMEHOOK-697--goja-runtimehook-pr-697-demo-and-analysis/scripts/03-tui-debugger/hook.go
+      Note: RuntimeHook bridge using channel to send pauseMsg
+    - Path: ttmp/2026/04/26/GOJA-RUNTIMEHOOK-697--goja-runtimehook-pr-697-demo-and-analysis/scripts/03-tui-debugger/model.go
+      Note: Root debugger model composing submodels
 ExternalSources: []
 Summary: ""
 LastUpdated: 0001-01-01T00:00:00Z
 WhatFor: ""
 WhenToUse: ""
 ---
+
+
 
 
 # Bubbletea TUI Visual Debugger — Submodel Architecture
