@@ -67,3 +67,12 @@ Implemented bubbletea TUI debugger with submodel decomposition (source, stack, s
 
 - /home/manuel/code/wesen/2026-04-25--goja-debugger-kimi/ttmp/2026/04/26/GOJA-RUNTIMEHOOK-697--goja-runtimehook-pr-697-demo-and-analysis/scripts/03-tui-debugger — Bubbletea TUI debugger
 
+
+## 2026-04-26
+
+Built bubbletea TUI visual debugger with 5 submodels and uploaded design doc + source to reMarkable
+
+### Related Files
+
+- /home/manuel/code/wesen/2026-04-25--goja-debugger-kimi/ttmp/2026/04/26/GOJA-RUNTIMEHOOK-697--goja-runtimehook-pr-697-demo-and-analysis/scripts/03-tui-debugger — TUI debugger implementation
+

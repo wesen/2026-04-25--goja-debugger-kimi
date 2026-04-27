@@ -17,4 +17,4 @@
 - [x] Implement submodel: output / console panel
 - [x] Implement root model composing all submodels with bubbletea
 - [x] Implement debugger hook with pause/resume and command dispatch
-- [ ] Test TUI debugger end-to-end and commit
+- [x] Test TUI debugger end-to-end and commit

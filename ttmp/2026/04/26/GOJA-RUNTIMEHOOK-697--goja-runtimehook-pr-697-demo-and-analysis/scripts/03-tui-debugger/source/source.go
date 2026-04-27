@@ -28,6 +28,11 @@ func New(w, h int) Model {
 	}
 }
 
+// FileName returns the current source file name.
+func (m *Model) FileName() string {
+	return m.filename
+}
+
 // SetSource loads source code.
 func (m *Model) SetSource(name, source string) {
 	m.filename = name
@@ -39,6 +44,11 @@ func (m *Model) SetSource(name, source string) {
 // CurrentLine returns the currently highlighted line.
 func (m *Model) CurrentLine() int {
 	return m.currentLine
+}
+
+// Lines returns the source lines.
+func (m *Model) Lines() []string {
+	return m.lines
 }
 
 // SetCurrentLine sets the execution line (1-based, 0 = none).

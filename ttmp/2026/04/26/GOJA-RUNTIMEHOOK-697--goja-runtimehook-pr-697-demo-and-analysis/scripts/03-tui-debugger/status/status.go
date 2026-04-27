@@ -46,6 +46,21 @@ func (m *Model) SetLocation(pc, line int, fn, file string) {
 	m.fileName = file
 }
 
+// FuncName returns current function name.
+func (m *Model) FuncName() string { return m.funcName }
+
+// FileName returns current file name.
+func (m *Model) FileName() string { return m.fileName }
+
+// Line returns current line.
+func (m *Model) Line() int { return m.line }
+
+// PC returns current PC.
+func (m *Model) PC() int { return m.pc }
+
+// State returns execution state.
+func (m *Model) State() State { return m.state }
+
 // SetWidth updates width.
 func (m *Model) SetWidth(w int) {
 	m.width = w

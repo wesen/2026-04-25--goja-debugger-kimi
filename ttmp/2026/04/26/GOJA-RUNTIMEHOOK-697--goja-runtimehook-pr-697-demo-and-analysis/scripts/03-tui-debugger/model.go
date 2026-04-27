@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"strings"
 
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
@@ -170,6 +171,36 @@ func (m debuggerModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		return m, nil
 
+	case restartMsg:
+		m.con.Append("DBG", "Restarting...")
+		// Create new runtime and recompile
+		rt := goja.New()
+		m.rt = rt
+		prg, err := goja.Compile(m.src.FileName(), strings.Join(m.src.Lines(), "\n"), false)
+		if err != nil {
+			m.con.Append("ERR", fmt.Sprintf("Compile error: %v", err))
+			return m, nil
+		}
+		m.program = prg
+		m.done = false
+		m.stat.SetState(status.StateRunning)
+		// Reset submodels
+		m.src.SetCurrentLine(0)
+		m.stk.SetFrames(nil)
+		m.scp.SetScopes(nil)
+		// Create new hook and start
+		m.hook = newDebuggerHook(m.msgCh)
+		m.rt.SetRuntimeHook(m.hook)
+		go func() {
+			_, err := m.rt.RunProgram(m.program)
+			if err != nil {
+				m.msgCh <- finishedMsg{err: err}
+			} else {
+				m.msgCh <- finishedMsg{result: goja.Undefined()}
+			}
+		}()
+		return m, m.readMsgCh()
+
 	case logMsg:
 		m.con.Append(msg.tag, msg.text)
 		return m, m.readMsgCh()
@@ -320,10 +351,14 @@ func (m debuggerModel) handleToggleBreakpoint() (tea.Model, tea.Cmd) {
 	line := m.src.CurrentLine()
 	if line > 0 {
 		m.src.ToggleBreakpoint(line)
-		if m.src.HasBreakpoint(line) {
-			m.con.Append("DBG", fmt.Sprintf("Breakpoint set at line %d", line))
-		} else {
-			m.con.Append("DBG", fmt.Sprintf("Breakpoint cleared at line %d", line))
+		if m.hook != nil {
+			if m.src.HasBreakpoint(line) {
+				m.hook.SetBreakpoint(m.src.FileName(), line)
+				m.con.Append("DBG", fmt.Sprintf("Breakpoint set at %s:%d", m.src.FileName(), line))
+			} else {
+				m.hook.ClearBreakpoint(m.src.FileName(), line)
+				m.con.Append("DBG", fmt.Sprintf("Breakpoint cleared at %s:%d", m.src.FileName(), line))
+			}
 		}
 	}
 	return m, nil
