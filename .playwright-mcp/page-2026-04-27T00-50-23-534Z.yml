@@ -1,0 +1,407 @@
+- generic [ref=e2]:
+  - region
+  - generic [ref=e3]:
+    - link "Skip to content" [ref=e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner [ref=e6]:
+      - heading "Navigation Menu" [level=2] [ref=e7]
+      - generic [ref=e9]:
+        - button "Toggle navigation" [ref=e11] [cursor=pointer]
+        - link "Homepage" [ref=e17] [cursor=pointer]:
+          - /url: /
+          - img [ref=e18]
+        - generic [ref=e20]:
+          - link "Sign in" [ref=e21] [cursor=pointer]:
+            - /url: /login?return_to=https%3A%2F%2Fgithub.com%2Fdop251%2Fgoja%2Fpull%2F697
+          - button "Appearance settings" [ref=e24] [cursor=pointer]:
+            - img
+  - main [ref=e28]:
+    - generic [ref=e29]:
+      - generic [ref=e30]:
+        - generic [ref=e32]:
+          - img [ref=e33]
+          - link "dop251" [ref=e36] [cursor=pointer]:
+            - /url: /dop251
+          - generic [ref=e37]: /
+          - strong [ref=e38]:
+            - link "goja" [ref=e39] [cursor=pointer]:
+              - /url: /dop251/goja
+          - generic [ref=e40]: Public
+        - generic [ref=e41]:
+          - list:
+            - listitem [ref=e42]:
+              - link "You must be signed in to change notification settings" [ref=e43] [cursor=pointer]:
+                - /url: /login?return_to=%2Fdop251%2Fgoja
+                - img [ref=e44]
+                - text: Notifications
+            - listitem [ref=e46]:
+              - link "Fork 444" [ref=e47] [cursor=pointer]:
+                - /url: /login?return_to=%2Fdop251%2Fgoja
+                - img [ref=e48]
+                - text: Fork
+                - generic "444" [ref=e50]
+            - listitem [ref=e51]:
+              - link "You must be signed in to star a repository" [ref=e53] [cursor=pointer]:
+                - /url: /login?return_to=%2Fdop251%2Fgoja
+                - img [ref=e54]
+                - text: Star
+                - generic "6837 users starred this repository" [ref=e56]: 6.8k
+      - navigation "Repository" [ref=e57]:
+        - list [ref=e58]:
+          - listitem [ref=e59]:
+            - link "Code" [ref=e60] [cursor=pointer]:
+              - /url: /dop251/goja
+              - img [ref=e61]
+              - generic [ref=e63]: Code
+          - listitem [ref=e64]:
+            - link "Issues 26" [ref=e65] [cursor=pointer]:
+              - /url: /dop251/goja/issues
+              - img [ref=e66]
+              - generic [ref=e69]: Issues
+              - generic "26" [ref=e70]
+          - listitem [ref=e71]:
+            - link "Pull requests 9" [ref=e72] [cursor=pointer]:
+              - /url: /dop251/goja/pulls
+              - img [ref=e73]
+              - generic [ref=e75]: Pull requests
+              - generic "9" [ref=e76]
+          - listitem [ref=e77]:
+            - link "Discussions" [ref=e78] [cursor=pointer]:
+              - /url: /dop251/goja/discussions
+              - img [ref=e79]
+              - generic [ref=e81]: Discussions
+          - listitem [ref=e82]:
+            - link "Actions" [ref=e83] [cursor=pointer]:
+              - /url: /dop251/goja/actions
+              - img [ref=e84]
+              - generic [ref=e86]: Actions
+          - listitem [ref=e87]:
+            - link "Projects" [ref=e88] [cursor=pointer]:
+              - /url: /dop251/goja/projects
+              - img [ref=e89]
+              - generic [ref=e91]: Projects
+          - listitem [ref=e92]
+          - listitem [ref=e93]
+        - button "Additional navigation options" [ref=e97] [cursor=pointer]:
+          - img
+    - generic [ref=e104]:
+      - generic [ref=e107]:
+        - 'heading "Add RuntimeHook API for instrumentation #697" [level=1] [ref=e109]':
+          - text: Add RuntimeHook API for instrumentation
+          - generic [ref=e111]: "#697"
+        - generic [ref=e114]:
+          - generic [ref=e116]:
+            - img "Pull request" [ref=e117]
+            - text: Open
+          - generic [ref=e120]:
+            - link "Asafrose" [ref=e121] [cursor=pointer]:
+              - /url: /Asafrose
+            - text: wants to merge 1 commit into
+            - link "dop251:master" [ref=e122] [cursor=pointer]:
+              - /url: /dop251/goja/tree/master
+            - generic [ref=e123]: from
+            - generic [ref=e124]:
+              - link "Asafrose:runtime-hook-api" [ref=e125] [cursor=pointer]:
+                - /url: /Asafrose/goja/tree/runtime-hook-api
+              - button "Copy head branch name to clipboard" [ref=e126] [cursor=pointer]:
+                - img [ref=e127]
+        - navigation "Pull request navigation tabs" [ref=e135]:
+          - tablist [ref=e136]:
+            - tab "Conversation (1)" [selected] [ref=e137] [cursor=pointer]:
+              - img [ref=e138]
+              - text: Conversation
+              - generic [ref=e140]: "1"
+              - generic [ref=e141]: (1)
+            - tab "Commits (1)" [ref=e142] [cursor=pointer]:
+              - img [ref=e143]
+              - text: Commits
+              - generic [ref=e145]: "1"
+              - generic [ref=e146]: (1)
+            - tab "Checks (0)" [ref=e147] [cursor=pointer]:
+              - img [ref=e148]
+              - text: Checks
+              - generic [ref=e150]: "0"
+              - generic [ref=e151]: (0)
+            - tab "Files changed (5)" [ref=e152] [cursor=pointer]:
+              - img [ref=e153]
+              - text: Files changed
+              - generic [ref=e155]: "5"
+              - generic [ref=e156]: (5)
+      - generic [ref=e161]:
+        - generic [ref=e163]:
+          - heading "Conversation" [level=2] [ref=e164]
+          - generic [ref=e165]:
+            - generic [ref=e166]:
+              - generic [ref=e168]:
+                - link "@Asafrose" [ref=e169] [cursor=pointer]:
+                  - /url: /Asafrose
+                  - img "@Asafrose" [ref=e170]
+                - generic [ref=e172]:
+                  - generic [ref=e173]:
+                    - group [ref=e176]:
+                      - button "Show options" [ref=e177] [cursor=pointer]:
+                        - img "Show options" [ref=e180]
+                    - heading "Asafrose commented Feb 3, 2026on Feb 3" [level=3] [ref=e182]:
+                      - generic [ref=e183]:
+                        - strong [ref=e184]:
+                          - link "Asafrose" [ref=e185] [cursor=pointer]:
+                            - /url: /Asafrose
+                        - text: commented
+                        - link "Feb 3, 2026on Feb 3" [ref=e186] [cursor=pointer]:
+                          - /url: "#issue-3891031230"
+                  - generic [ref=e190]:
+                    - heading "Summary" [level=2] [ref=e191]
+                    - paragraph [ref=e192]: This PR adds a minimal, low-overhead hook interface that enables building debuggers, profilers, tracers, and coverage tools on top of goja.
+                    - heading "Motivation" [level=2] [ref=e193]
+                    - paragraph [ref=e194]: Currently, there's no way to instrument goja's execution for debugging or profiling purposes. Users who want to build development tools (debuggers, step-through execution, breakpoints, profilers, coverage analyzers) have no supported mechanism to hook into the runtime.
+                    - paragraph [ref=e195]: "This PR addresses that by providing a clean, minimal API that:"
+                    - list [ref=e196]:
+                      - listitem [ref=e197]:
+                        - text: Has
+                        - strong [ref=e198]: zero overhead
+                        - text: when no hook is attached (single nil check in hot path)
+                      - listitem [ref=e199]: Provides hooks at key execution points
+                      - listitem [ref=e200]: Enables pause/resume for interactive debugging
+                      - listitem [ref=e201]: Exposes runtime state needed for debugging (scopes, call stack, VM state)
+                    - heading "API Overview" [level=2] [ref=e202]
+                    - heading "RuntimeHook Interface" [level=3] [ref=e203]
+                    - generic [ref=e204]:
+                      - generic [ref=e205]: "type RuntimeHook interface { // Called before each VM instruction - enables breakpoints, stepping OnInstruction(rt *Runtime, pc int) HookResult // Called when entering/exiting JS functions OnFunctionEnter(rt *Runtime, name string, args []Value) OnFunctionExit(rt *Runtime, name string, result Value) // Called when an exception is thrown OnException(rt *Runtime, exception *Exception, caught bool) HookResult // Called when a promise reaction is enqueued OnPromiseReaction(rt *Runtime, promise *Object) // Called when a variable is assigned OnVariableSet(rt *Runtime, name string, value Value, scope ScopeType) }"
+                      - button "Copy" [ref=e207] [cursor=pointer]:
+                        - img [ref=e208]
+                    - heading "BaseRuntimeHook" [level=3] [ref=e211]
+                    - paragraph [ref=e212]:
+                      - text: For convenience, users can embed
+                      - code [ref=e213]: BaseRuntimeHook
+                      - text: "and only override the hooks they need:"
+                    - generic [ref=e214]:
+                      - generic [ref=e215]: "type MyDebugger struct { goja.BaseRuntimeHook } func (d *MyDebugger) OnInstruction(rt *goja.Runtime, pc int) goja.HookResult { // Set breakpoints, implement stepping, etc. return goja.HookResultContinue }"
+                      - button "Copy" [ref=e217] [cursor=pointer]:
+                        - img [ref=e218]
+                    - heading "HookResult" [level=3] [ref=e221]
+                    - paragraph [ref=e222]:
+                      - text: Hooks that control execution flow return
+                      - code [ref=e223]: HookResult
+                      - text: ":"
+                    - list [ref=e224]:
+                      - listitem [ref=e225]:
+                        - code [ref=e226]: HookResultContinue
+                        - text: "- continue execution normally"
+                      - listitem [ref=e227]:
+                        - code [ref=e228]: HookResultPause
+                        - text: "- pause execution until"
+                        - code [ref=e229]: Runtime.Resume()
+                        - text: is called
+                    - heading "Runtime Methods" [level=3] [ref=e230]
+                    - list [ref=e231]:
+                      - listitem [ref=e232]:
+                        - code [ref=e233]: SetRuntimeHook(hook RuntimeHook)
+                        - text: "- attach a hook"
+                      - listitem [ref=e234]:
+                        - code [ref=e235]: GetRuntimeHook() RuntimeHook
+                        - text: "- get current hook"
+                      - listitem [ref=e236]:
+                        - code [ref=e237]: Resume() error
+                        - text: "- resume paused execution"
+                      - listitem [ref=e238]:
+                        - code [ref=e239]: Scopes() []Scope
+                        - text: "- get current scope chain with variables"
+                      - listitem [ref=e240]:
+                        - code [ref=e241]: VMState() VMState
+                        - text: "- get low-level VM state (PC, SP, call depth, etc.)"
+                      - listitem [ref=e242]:
+                        - code [ref=e243]: LoadedScripts() []LoadedScript
+                        - text: "- list loaded scripts"
+                      - listitem [ref=e244]:
+                        - code [ref=e245]: FindPCsForLine(filename string, line int) []int
+                        - text: "- find PCs for breakpoints"
+                    - heading "StackFrame Methods" [level=3] [ref=e246]
+                    - list [ref=e247]:
+                      - listitem [ref=e248]:
+                        - code [ref=e249]: PC() int
+                        - text: "- get program counter"
+                      - listitem [ref=e250]:
+                        - code [ref=e251]: SourceCode() string
+                        - text: "- get source code for the frame"
+                    - heading "Design Decisions" [level=2] [ref=e252]
+                    - list [ref=e253]:
+                      - listitem [ref=e254]:
+                        - paragraph [ref=e255]:
+                          - strong [ref=e256]: Single interface vs separate callbacks
+                          - text: ": Chose a single interface to match goja's existing patterns (e.g.,"
+                          - code [ref=e257]: FieldNameMapper
+                          - text: ) and provide better type safety.
+                      - listitem [ref=e258]:
+                        - paragraph [ref=e259]:
+                          - strong [ref=e260]: Pause mechanism
+                          - text: ": Uses"
+                          - code [ref=e261]: sync.Cond
+                          - text: rather than channels to avoid allocation overhead and enable efficient wait/signal semantics.
+                      - listitem [ref=e262]:
+                        - paragraph [ref=e263]:
+                          - strong [ref=e264]: Hook placement
+                          - text: ":"
+                          - code [ref=e265]: OnInstruction
+                          - text: is in the main VM loop but guarded by a nil check, ensuring zero overhead when not debugging.
+                      - listitem [ref=e266]:
+                        - paragraph [ref=e267]:
+                          - strong [ref=e268]: No eval/setVariable
+                          - text: ": Intentionally omitted runtime eval and variable mutation to keep the API minimal and avoid potential security concerns. Debuggers can be built externally using the provided introspection APIs."
+                    - heading "Performance" [level=2] [ref=e269]
+                    - paragraph [ref=e270]: "When no hook is attached, the only overhead is a single nil pointer check per instruction:"
+                    - generic [ref=e271]:
+                      - generic [ref=e272]: "if h := vm.r.runtimeHook; h != nil { // hook logic }"
+                      - button "Copy" [ref=e274] [cursor=pointer]:
+                        - img [ref=e275]
+                    - paragraph [ref=e278]: This compiles to a single comparison and conditional jump, with no allocation or function call overhead.
+                    - heading "Testing" [level=2] [ref=e279]
+                    - paragraph [ref=e280]: "Comprehensive tests are included covering:"
+                    - list [ref=e281]:
+                      - listitem [ref=e282]: All hook callbacks
+                      - listitem [ref=e283]: Pause/resume functionality
+                      - listitem [ref=e284]: Scope inspection
+                      - listitem [ref=e285]: VM state inspection
+                      - listitem [ref=e286]: Edge cases (recursion, exceptions, async, arrow functions)
+                    - heading "Example Usage" [level=2] [ref=e287]
+                    - generic [ref=e288]:
+                      - generic [ref=e289]: "type Debugger struct { goja.BaseRuntimeHook breakpoints map[string]map[int]bool // file -> line -> enabled } func (d *Debugger) OnInstruction(rt *goja.Runtime, pc int) goja.HookResult { frames := rt.CaptureCallStack(1, nil) if len(frames) > 0 { pos := frames[0].Position() if d.breakpoints[pos.Filename][pos.Line] { return goja.HookResultPause // Hit breakpoint } } return goja.HookResultContinue }"
+                      - button "Copy" [ref=e291] [cursor=pointer]:
+                        - img [ref=e292]
+                    - heading "Checklist" [level=2] [ref=e295]
+                    - list [ref=e296]:
+                      - listitem [ref=e297]:
+                        - img [ref=e299]
+                        - checkbox "Completed task" [checked] [disabled] [ref=e301]
+                        - text: Follows existing goja code style and patterns
+                      - listitem [ref=e302]:
+                        - img [ref=e304]
+                        - checkbox "Completed task" [checked] [disabled] [ref=e306]
+                        - text: No significant performance impact when not in use
+                      - listitem [ref=e307]:
+                        - img [ref=e309]
+                        - checkbox "Completed task" [checked] [disabled] [ref=e311]
+                        - text: Comprehensive test coverage
+                      - listitem [ref=e312]:
+                        - img [ref=e314]
+                        - checkbox "Completed task" [checked] [disabled] [ref=e316]
+                        - text: All existing tests pass
+                  - 'button "thumbs up (1): Asafrose, 12:28PM on February 03" [disabled] [ref=e321]':
+                    - img "+1" [ref=e323]
+                    - generic [ref=e324]: "1"
+              - generic [ref=e325]:
+                - generic [ref=e329]:
+                  - img [ref=e331]
+                  - generic [ref=e336]:
+                    - generic [ref=e338]:
+                      - link "@Asafrose" [ref=e339] [cursor=pointer]:
+                        - /url: /Asafrose
+                        - img "@Asafrose" [ref=e340]
+                      - link "@claude" [ref=e341] [cursor=pointer]:
+                        - /url: /claude
+                        - img "@claude" [ref=e342]
+                    - generic [ref=e343]:
+                      - code [ref=e344]:
+                        - link "Add RuntimeHook API for instrumentation" [ref=e345] [cursor=pointer]:
+                          - /url: /dop251/goja/pull/697/commits/167788e3a5c6fde09e443f70acfe445c5a7b0460
+                      - button "…" [ref=e347] [cursor=pointer]
+                    - code [ref=e351]:
+                      - link "167788e" [ref=e352] [cursor=pointer]:
+                        - /url: /dop251/goja/pull/697/commits/167788e3a5c6fde09e443f70acfe445c5a7b0460
+                - generic [ref=e354]:
+                  - link "@TristanSpeakEasy" [ref=e356] [cursor=pointer]:
+                    - /url: /TristanSpeakEasy
+                    - img "@TristanSpeakEasy" [ref=e357]
+                  - generic [ref=e359]:
+                    - generic [ref=e360]:
+                      - group [ref=e363]:
+                        - button "Show options" [ref=e364] [cursor=pointer]:
+                          - img "Show options" [ref=e367]
+                      - heading "TristanSpeakEasy commented Feb 27, 2026on Feb 26" [level=3] [ref=e369]:
+                        - generic [ref=e370]:
+                          - strong [ref=e371]:
+                            - link "TristanSpeakEasy" [ref=e372] [cursor=pointer]:
+                              - /url: /TristanSpeakEasy
+                          - text: commented
+                          - link "Feb 27, 2026on Feb 26" [ref=e373] [cursor=pointer]:
+                            - /url: "#issuecomment-3970214067"
+                    - table [ref=e376]:
+                      - rowgroup [ref=e377]:
+                        - 'row "I hadn''t seen this PR before I opened #702 but when I get a chance I might see if its something I could adapt to if it went in" [ref=e378]':
+                          - 'cell "I hadn''t seen this PR before I opened #702 but when I get a chance I might see if its something I could adapt to if it went in" [ref=e379]':
+                            - paragraph [ref=e380]:
+                              - text: I hadn't seen this PR before I opened
+                              - link "#702" [ref=e381] [cursor=pointer]:
+                                - /url: https://github.com/dop251/goja/pull/702
+                              - text: but when I get a chance I might see if its something I could adapt to if it went in
+            - generic [ref=e385]:
+              - link "Sign up for free" [ref=e386] [cursor=pointer]:
+                - /url: /join?source=comment-repo
+              - strong [ref=e387]: to join this conversation on GitHub
+              - text: . Already have an account?
+              - link "Sign in to comment" [ref=e388] [cursor=pointer]:
+                - /url: /login?return_to=https%3A%2F%2Fgithub.com%2Fdop251%2Fgoja%2Fpull%2F697
+        - generic [ref=e392]:
+          - form "Select reviewers" [ref=e394]:
+            - heading "Reviewers" [level=3] [ref=e395]
+            - text: No reviews
+          - form "Select assignees" [ref=e397]:
+            - heading "Assignees" [level=3] [ref=e398]
+            - text: No one assigned
+          - generic [ref=e399]:
+            - heading "Labels" [level=3] [ref=e400]
+            - generic [ref=e401]: None yet
+          - form "Select projects" [ref=e403]:
+            - heading "Projects" [level=3] [ref=e404]
+            - text: None yet
+          - form "Select milestones" [ref=e406]:
+            - heading "Milestone" [level=3] [ref=e407]
+            - text: No milestone
+          - form "Link issues" [ref=e413]:
+            - heading "Development" [level=3] [ref=e414]
+            - paragraph [ref=e415]: Successfully merging this pull request may close these issues.
+            - paragraph [ref=e417]: None yet
+          - generic [ref=e419]:
+            - heading "2 participants" [level=3] [ref=e420]
+            - generic [ref=e421]:
+              - link "@Asafrose" [ref=e422] [cursor=pointer]:
+                - /url: /Asafrose
+                - img "@Asafrose" [ref=e423]
+              - link "@TristanSpeakEasy" [ref=e424] [cursor=pointer]:
+                - /url: /TristanSpeakEasy
+                - img "@TristanSpeakEasy" [ref=e425]
+  - contentinfo [ref=e426]:
+    - heading "Footer" [level=2] [ref=e427]
+    - generic [ref=e428]:
+      - generic [ref=e429]:
+        - link "GitHub Homepage" [ref=e430] [cursor=pointer]:
+          - /url: https://github.com
+          - img [ref=e431]
+        - generic [ref=e433]: © 2026 GitHub, Inc.
+      - navigation "Footer" [ref=e434]:
+        - heading "Footer navigation" [level=3] [ref=e435]
+        - list "Footer navigation" [ref=e436]:
+          - listitem [ref=e437]:
+            - link "Terms" [ref=e438] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+          - listitem [ref=e439]:
+            - link "Privacy" [ref=e440] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+          - listitem [ref=e441]:
+            - link "Security" [ref=e442] [cursor=pointer]:
+              - /url: https://github.com/security
+          - listitem [ref=e443]:
+            - link "Status" [ref=e444] [cursor=pointer]:
+              - /url: https://www.githubstatus.com/
+          - listitem [ref=e445]:
+            - link "Community" [ref=e446] [cursor=pointer]:
+              - /url: https://github.community/
+          - listitem [ref=e447]:
+            - link "Docs" [ref=e448] [cursor=pointer]:
+              - /url: https://docs.github.com/
+          - listitem [ref=e449]:
+            - link "Contact" [ref=e450] [cursor=pointer]:
+              - /url: https://support.github.com?tags=dotcom-footer
+          - listitem [ref=e451]:
+            - button "Manage cookies" [ref=e453] [cursor=pointer]
+          - listitem [ref=e454]:
+            - button "Do not share my personal information" [ref=e456] [cursor=pointer]
