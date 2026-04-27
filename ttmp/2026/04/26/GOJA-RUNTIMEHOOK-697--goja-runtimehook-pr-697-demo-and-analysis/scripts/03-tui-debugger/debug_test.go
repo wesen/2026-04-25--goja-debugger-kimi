@@ -227,9 +227,6 @@ func TestDebuggerRestart(t *testing.T) {
 	t.Logf("Restart run finished")
 }
 
-// restartMsg triggers a restart of execution.
-type restartMsg struct{}
-
 // waitForPause blocks until a pauseMsg arrives or timeout.
 func waitForPause(m *debuggerModel, timeout time.Duration) bool {
 	deadline := time.Now().Add(timeout)

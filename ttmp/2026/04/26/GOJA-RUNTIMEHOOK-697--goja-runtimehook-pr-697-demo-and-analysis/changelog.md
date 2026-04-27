@@ -76,3 +76,12 @@ Built bubbletea TUI visual debugger with 5 submodels and uploaded design doc + s
 
 - /home/manuel/code/wesen/2026-04-25--goja-debugger-kimi/ttmp/2026/04/26/GOJA-RUNTIMEHOOK-697--goja-runtimehook-pr-697-demo-and-analysis/scripts/03-tui-debugger — TUI debugger implementation
 
+
+## 2026-04-26
+
+Fixed breakpoint sync between source model and hook; added integration tests for loop breakpoint, step-over, and restart
+
+### Related Files
+
+- /home/manuel/code/wesen/2026-04-25--goja-debugger-kimi/ttmp/2026/04/26/GOJA-RUNTIMEHOOK-697--goja-runtimehook-pr-697-demo-and-analysis/scripts/03-tui-debugger/debug_test.go — Integration tests for debugger
+

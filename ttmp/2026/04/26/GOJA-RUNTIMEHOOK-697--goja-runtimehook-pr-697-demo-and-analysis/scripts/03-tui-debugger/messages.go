@@ -36,3 +36,6 @@ type setSourceMsg struct {
 type stepIntoMsg struct{}
 type stepOverMsg struct{}
 type continueMsg struct{}
+
+// restartMsg triggers a restart of execution.
+type restartMsg struct{}

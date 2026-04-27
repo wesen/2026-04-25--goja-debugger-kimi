@@ -433,6 +433,40 @@ We wrote integration tests to exercise the TUI debugger programmatically: settin
 
 ---
 
+## Step 11: Obsidian Vault Article
+
+The user asked for a detailed project report in the Obsidian vault, written in textbook style (Peter Norvig style), covering goja internals, RuntimeHooks, heap variable access, introspection, and the TUI debugger build.
+
+### What I did
+- Read the `obsidian-vault-writing` and `textbook-authoring` skills to understand the expected style.
+- Read existing vault notes (`PROJ - ZK Tool`, `ARTICLE - Playbook - Self-Contained Go Wasm`, `PROJ - go-go-goja REPL API`) to match tone, frontmatter shape, and section style.
+- Gathered concrete evidence from the goja submodule: `runtime_hook.go`, `runtime.go` (Scopes, VMState, trackProgram), `vm.go` (run loop, stash struct, callFunctionEnterHook, callFunctionExitHook, handleThrow, OnVariableSet sites).
+- Wrote a 22,000+ character article in textbook style: foundational first, prose paragraphs, concrete code snippets, pseudocode, Mermaid diagrams, tables, key points.
+- Placed the note in the vault at `/home/manuel/code/wesen/obsidian-vault/Projects/2026/04/26/ARTICLE - Goja RuntimeHook Internals - Building Tracers, Debuggers, and TUI Visual Debuggers.md`.
+
+### What worked
+- The textbook style guidelines were very helpful: start with the point, use complete paragraphs, ground in concrete code, avoid hedged non-claims.
+- The article structure follows the skill's recommended pattern: opening paragraph, conceptual foundation, code/pseudocode, tables/diagrams, key points, working rules.
+- The Mermaid diagrams render natively in Obsidian.
+
+### What didn't work
+- Nothing significant.
+
+### What I learned
+- The `stash` struct is the key to understanding goja scopes: `values` (indexed locals), `names` (name→index map), `obj` (object-backed scopes like global/with), `outer` (closure chain).
+- `Scopes()` distinguishes `ScopeBlock` from `ScopeClosure` by checking if `outer.funcType != funcNone` — a subtle but important detail.
+
+### What was tricky to build
+- Writing in textbook style requires resisting the urge to use bullet-point lists for everything. The skill emphasizes prose paragraphs that develop ideas, with bullets only for key takeaways.
+- Deciding whether this is a PROJ or ARTICLE note: since it's reusable engineering knowledge about goja internals (not just about this specific ticket), it's an ARTICLE.
+
+### Code review instructions
+- Read `/home/manuel/code/wesen/obsidian-vault/Projects/2026/04/26/ARTICLE - Goja RuntimeHook Internals - Building Tracers, Debuggers, and TUI Visual Debuggers.md`
+- Verify frontmatter is complete with tags, repo path, and type: article
+- Check that all major hook callbacks are documented with file references
+
+---
+
 ## Step 8: Final Status
 
 All original tasks complete:
@@ -449,3 +483,4 @@ TUI debugger tasks complete:
 9. ✅ Implement root model composing all submodels with bubbletea
 10. ✅ Implement debugger hook with pause/resume and command dispatch
 11. ✅ Integration tests: loop breakpoint + step-over + restart
+12. ✅ Write Obsidian vault article in textbook style
